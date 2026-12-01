@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="description" content="버튼만 누르면 서울 여행 하루가 완성되는 트립 플래너 데모">
+<meta property="og:title" content="트립 플래너 · Trip Planner">
+<meta property="og:description" content="버튼만 누르면 서울 여행 하루가 완성돼요 (데모)">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>트립 플래너 · Trip Planner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<style>
+:root{--bg:#f6f3ee;--sf:#fff;--tx:#1d2330;--mu:#6b7385;--ac:#1f4fd8;--ac2:#e8eefc;--ln:#e3dfd6;--wn:#c2410c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13161d;--sf:#1d222c;--tx:#eef0f5;--mu:#98a0b3;--ac:#7ea2ff;--ac2:#22304f;--ln:#2d3340;--wn:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13161d;--sf:#1d222c;--tx:#eef0f5;--mu:#98a0b3;--ac:#7ea2ff;--ac2:#22304f;--ln:#2d3340;--wn:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;line-height:1.5}
+#app{max-width:430px;margin:0 auto;padding:18px 18px 40px;min-height:100vh}
+h1{font-size:28px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.3;margin:14px 0 4px;letter-spacing:-.02em}
+p.s{color:var(--mu);margin:0 0 16px;font-size:14px}
+.bar{height:5px;background:var(--ln);border-radius:9px;overflow:hidden;margin-bottom:4px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.sum{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px}.sum span{white-space:nowrap;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;font-size:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.card{position:relative;display:block;width:100%;height:170px;border:0;border-radius:22px;margin:0 0 12px;padding:0;overflow:hidden;text-align:left;color:#fff}
+.card .em{position:absolute;right:14px;top:38px;font-size:64px;opacity:.9}
+.card .ov{position:absolute;left:0;right:0;bottom:0;padding:34px 112px 14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.card b{display:block;font-size:17px}.card small{display:block;font-size:12.5px;opacity:.92}
+.chip{position:absolute;right:12px;bottom:14px;background:rgba(0,0,0,.45);font-style:normal;font-size:12px;padding:3px 10px;border-radius:20px}
+.ad{position:absolute;right:12px;bottom:auto;top:12px;background:#fff;color:#111;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+.card:active{transform:scale(.985)}
+.opt{display:block;width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:10px;text-align:left;font-size:16px}
+.opt small{display:block;color:var(--mu);font-size:13px}
+.opt:hover{border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .opt{text-align:center;margin:0}
+.sk{display:block;width:100%;background:none;border:0;color:var(--mu);padding:10px;font-size:14px;text-decoration:underline}
+.pri{display:block;width:100%;background:var(--ac);color:#fff;border:0;border-radius:18px;padding:15px;font-size:16px;font-weight:700;margin-top:12px}
+.pri{color:var(--on)}
+.warn{background:var(--sf);border:1px solid var(--wn);color:var(--wn);border-radius:16px;padding:10px 14px;font-size:13.5px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:8px}.tabs .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tabs .on{color:var(--on)}
+.tl{border-left:3px solid var(--ln);margin-left:14px;padding-left:18px}
+.leg{font-size:12.5px;color:var(--mu);padding:6px 0}
+.it{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.it:before{content:"";position:absolute;left:-26px;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--dc,var(--ac))}
+.it .th{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;flex:none}
+.it small{color:var(--mu);display:block;font-size:12.5px}
+.tot{background:var(--ac2);border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14px}
+.note{color:var(--mu);font-size:12px;margin-top:16px}
+:root{--on:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on:#0b1020}}:root[data-theme="dark"]{--on:#0b1020}
+.bk{background:var(--sf);border:1px solid var(--ac);border-radius:20px;padding:14px;margin:12px 0}.bk.ok{border-color:var(--ln)}.bk small{display:block;color:var(--mu)}
+.ota{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--ln)}.ota .dot{width:10px;height:10px;border-radius:50%;flex:none}.ota em{font-style:normal;font-size:11px;background:var(--ac2);color:var(--ac);border-radius:10px;padding:1px 8px}.ota .pr{margin-left:auto;font-weight:700;font-size:14px}
+.ota button,.rs button{border:0;background:var(--ac);color:var(--on);border-radius:12px;padding:7px 11px;font-size:13px}.rs{flex-basis:100%;display:flex;gap:8px}.rs button{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:390px;width:calc(100% - 32px);background:#1d2330;color:#fff;border-radius:16px;padding:12px 14px;font-size:13.5px;display:none;z-index:9}.toast.on{display:block}
+.ed{position:absolute;left:12px;top:12px;background:#ffd84d;color:#3a2a00;font-style:normal;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8;display:none;align-items:flex-end;justify-content:center}.sh.on{display:flex}
+.sh>div{background:var(--bg);color:var(--tx);width:100%;max-width:430px;border-radius:26px 26px 0 0;padding:0 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+.sh .hero{position:relative;height:160px;border-radius:20px;margin:18px 0 14px;display:grid;place-items:center;font-size:72px;color:#fff}
+.mn{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:12px;padding:2px 10px;font-size:13px;margin:0 6px 8px 0}
+.art{position:absolute;right:10px;top:14px;height:104px;width:auto}.hero .art{position:static;height:124px}
+.tg{position:absolute;left:12px;top:12px;display:flex;gap:6px}.tg .ed{position:static}
+.fv{background:#fff;color:#e11d48;font-style:normal;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.card .ov .st{font-size:13px;letter-spacing:1px;color:#ffd84d;opacity:1}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.st2{color:#d89b00;font-size:15px;letter-spacing:1px}.st2 span{color:var(--mu);font-size:13px;letter-spacing:0;margin-left:6px}
+.hb{border:1px solid var(--ln);background:var(--sf);color:var(--mu);width:46px;height:46px;border-radius:50%;font-size:24px;flex:none}.hb.on{color:#e11d48;border-color:#e11d48}
+.stb{display:flex;gap:6px;margin:12px 0}.stb button{flex:1;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:8px 4px;font-size:13px}.stb .on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.rv{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:10px 14px;margin-bottom:8px;font-size:14px}.rv p{margin:4px 0 0}.rv small{color:var(--mu)}
+.sg{display:flex;gap:4px;margin:6px 0 10px}.sg button{border:0;background:none;font-size:32px;color:#d89b00;padding:0}
+textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:14px;padding:10px;font:inherit;background:var(--sf);color:var(--tx)}
+:root{--pp:#eef2f0;--pi:#101c24;--ya:#8a5b00;--pm:#4d5d66}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pp:#0f171b;--pi:#e7eef0;--ya:#f2b632;--pm:#93a4ad}}:root[data-theme="dark"]{--pp:#0f171b;--pi:#e7eef0;--ya:#f2b632;--pm:#93a4ad}
+.ar{position:fixed;inset:0;z-index:10;background:var(--pp);color:var(--pi);overflow:auto;display:none;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif}.ar.on{display:block}
+.ar>div{max-width:430px;margin:0 auto;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.abt{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--pp);font-size:13px;color:var(--pm);border-bottom:1px solid var(--pm)}
+.abt button{background:none;border:0;color:var(--pi);font:inherit;font-size:14px;padding:4px 0}
+.ahero{display:block;width:100%;height:auto}.abd{padding:22px 22px 0}
+.kk{font-size:13px;color:var(--ya);font-weight:700}
+.ah{font-size:32px;line-height:1.3;margin:8px 0 12px;font-weight:700;letter-spacing:-.02em}
+.adek{font-size:16px;line-height:1.7;color:var(--pm);margin:0 0 16px}
+.by{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--pm);border-top:3px solid var(--pi);border-bottom:1px solid var(--pm);padding:8px 0;margin-bottom:22px}
+.abd h3{font-size:19px;margin:28px 0 8px;font-weight:700}
+.abd p{font-size:16.5px;line-height:1.95;margin:0 0 14px}
+.abd p.f::first-letter{float:left;font-size:3.4em;line-height:.85;padding:6px 8px 0 0;font-weight:700;color:var(--ya)}
+.abd blockquote{margin:26px 0;padding:4px 0 4px 16px;border-left:4px solid var(--ya);font-size:21px;line-height:1.6;font-weight:700}
+.inf{margin:28px 0 14px;border-top:3px solid var(--pi);border-bottom:1px solid var(--pm)}.inf div{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14.5px;line-height:1.6}.inf div:last-child{border:0}.inf b{flex:none;width:64px;color:var(--ya)}
+.abd p.dis{font-size:12.5px;color:var(--pm);line-height:1.7}
+.bkb{display:inline-flex;align-items:center;border:1px solid var(--ln);background:var(--sf);border-radius:20px;padding:6px 14px;font-size:14px;margin:0 0 6px}
+.nvs{display:flex;gap:8px;margin:2px 0 8px}.nv{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:10px 6px;font:inherit;font-size:13px;font-weight:700;border:0;color:#fff;cursor:pointer}.nv.n{background:#028a3e}.nv.g{background:#1a56c9}
+.tmg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tmc{position:relative;height:200px;border:0;border-radius:22px;padding:0;overflow:hidden;color:#fff;text-align:left}.tmc svg{position:absolute;inset:0;width:100%;height:100%}.tmc div{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6))}.tmc b{display:block;font-size:18px}.tmc small{font-size:13px}.tmc:active{transform:scale(.985)}
+.srch{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:0 14px;margin:6px 0 12px}.srch:focus-within{border-color:var(--ac)}.srch input{flex:1;border:0;background:none;font:inherit;font-size:16px;padding:14px 0;color:var(--tx);outline:none;min-width:0}
+.mp{border-radius:20px;overflow:hidden;border:1px solid var(--ln);margin:6px 0 10px}.mp svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.pri:disabled{opacity:.4;cursor:not-allowed}
+.tmc.sm{height:170px}
+.brand{margin:10px 0 2px;font-size:18px;font-weight:700;letter-spacing:-.01em}.brand span{margin-left:8px;font-size:13px;font-weight:400;color:var(--mu);letter-spacing:.02em}
+.demo{background:var(--ac2);color:var(--tx);text-align:center;padding:8px 14px;font-size:12.5px;line-height:1.5}
+.dayb{display:flex;align-items:baseline;gap:10px;color:#fff;border-radius:16px;padding:10px 16px;margin:2px 0 8px}.dayb b{font-size:22px;letter-spacing:.02em}.dayb span{font-size:13.5px}
+.dseg{display:flex;gap:6px;margin:4px 0 8px}.dseg>div{flex:1}.dseg span{display:block;font-size:11.5px;color:var(--mu);margin-bottom:3px}.dseg .on span{color:var(--tx);font-weight:700}.dseg u{display:block;height:6px;border-radius:6px;background:var(--ln);overflow:hidden}.dseg u i{display:block;height:100%}
+.dayi{border-radius:26px;color:#fff;padding:44px 22px;margin:20px 0;text-align:center}.dayi small{display:block;font-size:14px}.dayi b{display:block;font-size:56px;line-height:1.1;letter-spacing:.02em;margin:6px 0}.dayi span{display:block;font-size:20px;font-weight:700}.dayi em{display:block;font-style:normal;margin-top:10px;font-size:14px}
+</style></head>
+<body><div class="demo" role="note">🧪 데모 버전이에요 · 장소 정보는 예시이며 실제와 다를 수 있어요. 평점과 리뷰는 직접 남긴 것만 표시돼요.</div><div id="app"></div><div id="toast" class="toast" role="status"></div>
+<script>
+var HD={jr:{n:"종로",c:[0,0],t:"조선의 건축물과 높은 빌딩이 뒤섞인 한국 그 자체",e:"🏯"},sd:{n:"성수",c:[6,1],t:"수많은 팝업과 젊은 에너지가 가득한 동네",e:"🏭"},hd:{n:"홍대",c:[-5,-1],t:"버스킹과 트렌드, 밤까지 이어지는 청춘의 거리",e:"🎸"},jg:{n:"명동·남산",c:[2,-1.5],t:"쇼핑과 야경, 남산 자락의 도심 호텔 지구",e:"🗼"}};
+var SL=[["bf","아침","🍳"],["cafe","커피","☕"],["sight","관광","🏛️"],["lunch","점심","🍜"],["sun","노을","🌇"],["dinner","저녁","🍖"],["bar","술","🍻"]];
+var RAW=[
+"stay|jr|한옥 스테이 가상1호|🏡|0.3|0.2|골목 안 전통 한옥 숙소|1","stay|jr|종로 시티호텔 가상|🏨|-0.4|0.1|지하철역 도보 2분|0",
+"stay|sd|성수 로프트 스테이 가상|🏢|0.2|0.1|공장을 개조한 감성 숙소|1","stay|sd|서울숲 호텔 가상|🏨|-0.5|-0.3|공원 바로 앞|0",
+"stay|hd|홍대 게스트하우스 가상|🛏️|0.1|0.2|합리적인 가격, 번화가 중심|0","stay|hd|연남 부티크 호텔 가상|🏨|0.6|0.4|조용한 연남동 골목|1",
+"bf|jr|국밥 한 그릇 가상집|🍲|0.2|0.3|새벽부터 여는 든든한 해장 국밥|0","bf|jr|토스트 앤 브루 가상|🥪|-0.3|0.1|바삭한 길거리 토스트|1",
+"bf|sd|성수 브런치 하우스 가상|🥞|0.4|0|여유로운 팬케이크 브런치|1","bf|sd|두부 정식 가상집|🥢|-0.2|0.4|담백한 한식 아침상|0",
+"bf|hd|연남 에그 샌드 가상|🍳|0.5|0.3|계란 샌드위치 맛집|0","bf|hd|홍대 죽 한상 가상|🥣|-0.2|-0.2|속 편한 아침 죽|0",
+"cafe|jr|북촌 찻집 가상|🍵|0.5|0.4|한옥 마당에서 마시는 전통차|0","cafe|jr|루프탑 로스터스 가상|☕|-0.2|-0.1|도심 전망 스페셜티 커피|1",
+"cafe|sd|성수 로스터리 가상|☕|0.1|0.2|공장 느낌의 대형 카페|1","cafe|sd|디저트 랩 가상|🧁|0.6|-0.2|SNS에서 줄 서는 디저트|0",
+"cafe|hd|연남 정원 카페 가상|🌿|0.7|0.5|식물 가득한 조용한 카페|0","cafe|hd|홍대 빈티지 다방 가상|🫖|0.1|-0.3|레트로 감성 다방|0",
+"sight|jr|경복궁 한복 산책 가상|🏯|0.4|0.6|한복 입고 궁궐 걷기|1","sight|jr|서촌 골목 투어 가상|🚶|-0.5|0.5|갤러리와 작은 가게 골목|0",
+"sight|sd|팝업스토어 거리 가상|🛍️|0.3|0.1|이번 주 열리는 팝업 모음|1","sight|sd|서울숲 산책 가상|🌳|-0.6|-0.4|도심 속 큰 숲 공원|0",
+"sight|hd|벽화 버스킹 거리 가상|🎤|0.2|0.1|주말 저녁 버스킹 명소|0","sight|hd|독립서점 투어 가상|📚|0.9|0.5|연남동 작은 서점 5곳|0",
+"lunch|jr|광장 냉면 가상집|🍜|0.1|0.4|평양냉면 노포|0","lunch|jr|전통 한정식 가상|🍱|-0.2|0.2|궁궐 옆 한정식 코스|1",
+"lunch|sd|성수 수제버거 가상|🍔|0.5|0.1|육즙 가득한 수제버거|0","lunch|sd|칼국수 가상집|🥟|-0.4|0.3|손칼국수와 만두|1",
+"lunch|hd|홍대 돈카츠 가상|🍛|0.3|0.2|두툼한 일식풍 돈카츠|0","lunch|hd|연남 파스타 가상|🍝|0.8|0.3|생면 파스타 맛집|0",
+"sun|jr|남산 서울타워 가상|🗼|1.2|-1.8|서울 전경과 붉은 노을|1","sun|jr|낙산공원 성곽길 가상|🌇|2.2|1.2|성곽 위에서 보는 노을|0",
+"sun|sd|서울숲 언덕 가상|🌅|-0.6|-0.8|한강과 숲 사이 노을|0","sun|sd|뚝섬 한강공원 가상|🌊|1.4|-1.3|한강 노을 피크닉|1",
+"sun|hd|하늘공원 억새 가상|🌾|-3.2|-2|억새밭 위 노을|0","sun|hd|망원 한강공원 가상|🌆|-1.2|-1.5|한강 위로 지는 해|1",
+"dinner|jr|종로 삼겹살 골목 가상|🥓|0.2|0.2|연기 자욱한 삼겹살 골목|1","dinner|jr|광장 곱창 가상|🍖|-0.3|0|밤에 더 맛있는 곱창|0",
+"dinner|sd|성수 화덕피자 가상|🍕|0.6|-0.1|화덕에서 구운 피자|0","dinner|sd|숯불 갈비 가상집|🍖|-0.3|0.5|직화 한우 갈비|1",
+"dinner|hd|홍대 닭갈비 가상|🍗|0.2|-0.2|철판 닭갈비|0","dinner|hd|연남 오마카세 가상|🍣|0.7|0.6|합리적 가격 스시|1",
+"bar|jr|익선 칵테일바 가상|🍸|0.3|0.4|한옥 속 비밀 칵테일바|1","bar|jr|포장마차 골목 가상|🍶|-0.4|0.1|소주 한 잔 정겨운 포차|0",
+"bar|sd|성수 크래프트 맥주 가상|🍺|0.3|0.2|수제맥주 탭룸|0","bar|sd|와인 앤 치즈 가상|🍷|0.7|-0.1|조용한 와인바|1",
+"bar|hd|홍대 막걸리 펍 가상|🥛|0.1|0.1|막걸리와 전 한 판|0","bar|hd|라이브 클럽 가상|🎶|-0.3|-0.3|밤새 즐기는 라이브|1"];
+var PL=RAW.map(function(r,i){var a=r.split("|"),h=HD[a[1]];return{id:i,sl:a[0],hd:a[1],n:a[2],e:a[3],x:h.c[0]+ +a[4],y:h.c[1]+ +a[5],d:a[6],ad:a[7]=="1",hue:(i*47)%360}});
+var REAL=[
+["stay","jg","롯데호텔 서울","🏨",-0.5,0.5,"시청·명동 도보권 도심 호텔",1,["5성급"],0],
+["stay","jg","웨스틴 조선 서울","🏨",-0.7,0.6,"소공동 클래식 호텔",0,["5성급"],0],
+["stay","jg","신라호텔","🏨",1.3,-0.2,"장충동 남산 자락 호텔",0,["5성급"],1],
+["stay","jg","반얀트리 클럽 앤 스파 서울","🌿",1.0,-0.9,"남산 자락 리조트형 호텔",0,["5성급"],0],
+["stay","jg","그랜드 하얏트 서울","🏨",0.6,-1.5,"남산 중턱 전망 호텔",0,["5성급"],0],
+["stay","jr","포시즌스 호텔 서울","🏨",0.1,0.5,"광화문 도보권 호텔",1,["5성급"],0],
+["lunch","jg","명동교자","🥟",-0.9,0.3,"명동의 줄 서는 칼국수 노포",0,["칼국수","만두"],1],
+["bf","jg","하동관","🍲",-0.8,0.1,"든든한 아침 곰탕 한 그릇",0,["곰탕"],0],
+["lunch","jg","우래옥","🍜",-0.3,0.9,"노포 평양냉면의 대표 주자",1,["평양냉면","불고기"],0],
+["lunch","jg","필동면옥","🍜",0.3,0.1,"담백한 평양식 냉면과 만두",0,["평양냉면","만두"],0],
+["lunch","jg","고사리 익스프레스","🥢",1.8,-0.1,"신당동 중앙시장 속 채식 국수집",0,["고사리 비빔국수","대만식 전병"],1],
+["dinner","jg","금돼지식당","🥓",1.6,0,"신당동 고기 맛집",1,["돼지구이"],0],
+["bf","jr","대성집","🍲",0,-0.2,"종로 해장 도가니탕 노포",0,["도가니탕"],0],
+["bf","jr","아남","🍚",0.5,0.6,"북촌 골목의 돼지국밥",0,["돼지국밥"],1]
+];
+REAL.forEach(function(r){var h=HD[r[1]],i=PL.length;PL.push({id:i,sl:r[0],hd:r[1],n:r[2],e:r[3],x:h.c[0]+r[4],y:h.c[1]+r[5],d:r[6],ad:!!r[7],m:r[8],ed:!!r[9],real:1,hue:(i*47)%360})});
+[12,14,30,42].forEach(function(i){PL[i].ed=true});
+var S={},app=document.getElementById("app");
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function tmin(d){return Math.round(6+d*3.5)}
+function wmin(d){return Math.round(d*13)}
+function chipTxt(d){return d<0.8?"🚶 도보 "+wmin(d)+"분":"🚇 대중교통 "+tmin(d)+"분"}
+function draw(h){app.innerHTML=(NAV.length>1?'<button class="bkb" onclick="goBack()" aria-label="뒤로">← 뒤로</button>':'')+h;window.scrollTo(0,0)}
+function prog(){var tot=S.days*SL.length,done=S.day*SL.length+S.si;return '<div class="bar"><i style="width:'+Math.round(done/tot*100)+'%"></i></div>'}
+function grad(h){return "background:linear-gradient(135deg,hsl("+h+" 65% 58%),hsl("+(h+45)+" 70% 38%))"}
+function home(){S={days:2,plan:[],day:0,si:0};draw('<div style="padding-top:40px"><svg width="76" height="76" viewBox="0 0 64 64" role="img" aria-label="트립 플래너 로고"><rect width="64" height="64" rx="16" fill="#1f4fd8"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="3"/><g transform="rotate(40 32 32) translate(32 32) scale(.66) translate(-32 -32)"><rect x="29" y="14" width="6" height="36" rx="3" fill="#ffd84d"/><path d="M32 28L50 38Q52 40 50 42L32 38L14 42Q12 40 14 38Z" fill="#ffd84d"/><path d="M32 44L40 50Q41 52 39 52L32 49L25 52Q23 52 24 50Z" fill="#ffd84d"/></g></svg><div class="brand">트립 플래너<span>Trip Planner</span></div><h1>서울에서 보낼 하루,<br>버튼만 눌러 완성하세요</h1><p class="s">숙소부터 아침, 커피, 관광, 노을, 술까지. 고른 곳 근처로 다음 추천이 좁혀져서 이동이 최소가 돼요.</p><button class="pri" onclick="stepDays()">계획 짜기</button><button class="opt" style="text-align:center;margin-top:10px" onclick="mine()">📂 나의 계획 ('+load().length+')</button><button class="opt" style="text-align:center;margin-top:10px" onclick="favs()">♥ 즐겨찾는 장소 ('+favList().length+')</button><p class="note">데모 버전이에요. 일부는 실제 업장 이름을 쓴 샘플이고 나머지는 가상 데이터예요. 사진은 일러스트로 대체했어요.</p></div>')}
+function stepDays(){draw('<h2>며칠 동안 여행하시나요?</h2><p class="s">일정 길이에 맞춰 하루씩 채워 드려요.</p><div class="grid">'+[1,2,3].map(function(n){return '<button class="opt" onclick="S.days='+n+';stepAir()"><b>'+(n==1?"당일":(n-1)+"박 "+n+"일")+'</b></button>'}).join("")+'</div>')}
+function stepAirOld(){draw('<h2>어느 공항으로 도착하세요?</h2><p class="s">공항에서 숙소까지 이동 시간을 안내해 드려요.</p><button class="opt" onclick="S.air=\'인천공항\';S.am=60;stepTime()">✈️ 인천국제공항<small>시내까지 약 60분</small></button><button class="opt" onclick="S.air=\'김포공항\';S.am=40;stepTime()">✈️ 김포국제공항<small>시내까지 약 40분</small></button>')}
+function stepTimeOld(){draw('<h2>몇 시에 도착하나요?</h2><p class="s">'+S.air+' 도착 시간을 골라 주세요.</p><div class="grid">'+[["오전 08:00",8],["오전 11:00",11],["오후 14:00",14],["저녁 18:00",18]].map(function(t){return '<button class="opt" onclick="S.at=\''+t[0]+'\';S.ah='+t[1]+';stepStay()"><b>'+t[0]+'</b></button>'}).join("")+'</div>')}
+function stepStay(){draw('<h2>숙소는 정하셨나요?</h2><p class="s">아직이라면 동네부터 같이 골라요.</p><button class="opt" onclick="listStay(null)">🏨 이미 정했어요<small>숙소를 선택하면 근처 맛집으로 이어가요</small></button><button class="opt" onclick="stepHood()">🔎 숙소를 골라야 해요<small>지역과 동네 분위기부터 추천해 드려요</small></button>')}
+function stepHood(){draw('<h2>어느 동네를 여행하고 싶으세요?</h2><p class="s">서울 · 동네 분위기로 골라 보세요.</p>'+Object.keys(HD).map(function(k,i){var h=HD[k];return '<button class="card" style="'+grad(i*110+10)+'" onclick="listStay(\''+k+'\')"><span class="em">'+h.e+'</span><div class="ov"><b>'+h.n+'</b><small>'+h.t+'</small></div></button>'}).join(""))}
+function listStayOld(k){S.bk=!k;var L=PL.filter(function(p){return p.sl=="stay"&&(!k||p.hd==k)});draw('<h2>숙소를 선택해 주세요</h2><p class="s">'+(k?HD[k].n+" 주변 숙소":"정하신 숙소와 가장 비슷한 곳을 골라 주세요")+'</p>'+L.map(function(p){return cardHtml(p,null,"pickStay("+p.id+")")}).join(""))}
+function sub(p){return p.m?p.m.map(function(m){return "["+m+"]"}).join(" "):p.d}
+function cardHtml(p,from,fn){var r=rate(p.id);return '<button class="card" style="'+grad(p.hue)+'" onclick="'+fn+'">'+art(p)+'<div class="tg">'+(p.ed?'<i class="ed">에디터 추천</i>':'')+(isFav(p.id)?'<i class="fv">♥ 즐겨찾기</i>':'')+'</div>'+(p.ad?'<i class="ad">광고</i>':'')+(from?'<i class="chip">'+chipTxt(dist(from,p))+'</i>':'')+'<div class="ov"><b>'+p.n+'</b><small class="st">'+rtxt(r)+'</small><small>'+sub(p)+'</small></div></button>'}
+function pickStay(id){S.stay=PL[id];S.cur=S.stay;S.msg="";S.si0=S.s0||0;S.day=0;S.si=S.si0;S.plan=[];for(var i=0;i<S.days;i++)S.plan.push([]);slot()}
+function slot(){
+ if(S.si>=SL.length){S.day++;S.si=0;S.cur=S.stay;if(S.day>=S.days){return final()}return dayIntro()}
+ if(S.day==0&&S.si<S.si0)S.si=S.si0;
+ var sl=SL[S.si],c=S.cur;
+ var L=PL.filter(function(p){return p.sl==sl[0]&&!!p.alt==!!S.alt}).map(function(p){return{p:p,s:dist(c,p)-(p.ad?1.2:0)-(isFav(p.id)?3:0)}}).sort(function(a,b){return a.s-b.s}).slice(0,10);
+ var sum=S.plan[S.day].map(function(it){return '<span>'+it.p.e+' '+it.p.n.replace(" 가상","").replace("가상","")+'</span>'}).join("");
+ draw(prog()+dayBanner(S.day)+'<div class="sum"><span>📅 '+(S.day+1)+'일차</span><span>🏨 '+S.stay.n.replace(" 가상","")+'</span>'+sum+'</div>'+(S.msg?'<div class="warn">'+S.msg+'</div>':'')+'<h2>'+(S.alt?"🔄 "+sl[1]+" 시간, 이런 건 어때요?":qt(sl[0]))+'</h2><p class="s">'+(S.plan[S.day].length?"방금 고른 곳에서 가까운 순으로 보여 드려요.":"숙소에서 가까운 순으로 보여 드려요.")+(L.some(function(o){return isFav(o.p.id)})?" ♥ 즐겨찾기한 곳이 먼저 보여요.":"")+'</p><div class="grid" style="margin:0 0 14px"><button class="opt" onclick="skip()"><b>⏭ 건너뛰기</b><small>이 시간대는 쉬어요</small></button><button class="opt" onclick="'+(S.alt?'altOff()':'alt()')+'"><b>'+(S.alt?"↩ 원래 추천":"🔄 다른 일정 추천")+'</b><small>'+(S.alt?"처음 추천으로":"한강 야경 같은 코스")+'</small></button></div>'+L.map(function(o){return cardHtml(o.p,c,"sheet("+o.p.id+")")}).join(""));
+}
+function q(s){return{bf:"는 어디서 드실래요?",cafe:"는 어디서 마실까요?",sight:"은 어디로 갈까요?",lunch:"는 어디서 드실래요?",sun:"는 어디서 볼까요?",dinner:"는 어디서 드실래요?",bar:"는 어디서 한잔할까요?"}[s]}
+function pick(id){var p=PL[id],d=dist(S.cur,p),m=tmin(d);S.msg=m>25?"🚇 이동이 "+m+"분이에요. 다음 추천은 이 근처로 좁혀 드릴게요.":"";S.plan[S.day].push({sl:SL[S.si][0],p:p,m:m});S.cur=p;S.si++;S.alt=0;slot()}
+function skip(){S.msg="";S.si++;S.alt=0;slot()}
+function closeSheet(){var el=document.getElementById("sh");if(el)el.className="sh"}
+function sheet(id){var p=PL[id],el=document.getElementById("sh");if(!el){el=document.createElement("div");el.id="sh";el.className="sh";el.onclick=function(e){if(e.target===el)closeSheet()};document.body.appendChild(el)}
+ el.innerHTML='<div role="dialog"><div class="hero" style="'+grad(p.hue)+'">'+p.e+(p.ed?'<i class="ed">에디터 추천</i>':'')+(p.ad?'<i class="ad">광고</i>':'')+'</div><h2 style="margin-top:0">'+p.n+'</h2>'+(p.m?'<div>'+p.m.map(function(m){return '<span class="mn">'+m+'</span>'}).join("")+'</div>':'')+'<p class="s">'+p.d+'<br>'+chipTxt(dist(S.cur,p))+' · 직전 장소에서 이동</p>'+(p.ed?'<button class="opt" style="text-align:center" onclick="toast(\'📝 에디터 리뷰 글이 여기에 연결돼요 (데모)\')">📝 에디터 리뷰 보기</button>':'')+'<button class="pri" onclick="closeSheet();pick('+id+')">여기로 정하기</button><button class="sk" onclick="closeSheet()">닫기</button>'+(p.real?'<p class="note">실제 업장 샘플이에요. 대표 메뉴와 위치는 확인 후 정리할 예정이에요.</p>':'')+'</div>';el.className="sh on"}
+var FK="trip_fav_v1",RK="trip_rv_v1",FM=[],RM={},SH={};
+var SEED={};
+var ART={
+stay:'<rect x="30" y="22" width="60" height="68" rx="4" fill="#fff" fill-opacity=".92"/><path d="M24 24h72L60 8z" fill="#fff" fill-opacity=".7"/><path fill="#000" fill-opacity=".2" d="M40 32h10v10H40zM55 32h10v10H55zM70 32h10v10H70zM40 50h10v10H40zM55 50h10v10H55zM70 50h10v10H70zM53 68h14v22H53z"/>',
+bf:'<circle cx="60" cy="55" r="40" fill="#fff" fill-opacity=".92"/><circle cx="60" cy="55" r="30" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/><circle cx="52" cy="52" r="13" fill="#fff6d6"/><circle cx="52" cy="52" r="7" fill="#ffb703"/><rect x="70" y="40" width="20" height="26" rx="5" fill="#e9b872" transform="rotate(15 80 53)"/>',
+cafe:'<path d="M28 38h54v26a24 24 0 0 1-24 24h-6a24 24 0 0 1-24-24z" fill="#fff" fill-opacity=".92"/><path d="M82 46h8a10 10 0 0 1 0 20h-8" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="6"/><path d="M42 30c-5-8 5-10 0-18M58 30c-5-8 5-10 0-18M74 30c-5-8 5-10 0-18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>',
+sight:'<path d="M40 40l20-24 20 24z" fill="#fff" fill-opacity=".7"/><path d="M8 54q52-12 104 0l-12 12H20z" fill="#fff" fill-opacity=".92"/><path d="M30 68h6v22h-6zM57 68h6v22h-6zM84 68h6v22h-6z" fill="#fff" fill-opacity=".92"/><path d="M14 92h92" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/>',
+lunch:'<path d="M16 50h88a44 44 0 0 1-88 0z" fill="#fff" fill-opacity=".92"/><path d="M30 50c10-14 20-14 30 0s20 14 30 0" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><path d="M78 12l22 32M88 10l22 32" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M38 40c-5-8 5-10 0-18M54 40c-5-8 5-10 0-18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/><rect x="48" y="92" width="24" height="6" rx="3" fill="#fff" fill-opacity=".8"/>',
+sun:'<circle cx="60" cy="50" r="28" fill="#ffd166"/><path d="M0 58h120v42H0z" fill="#000" fill-opacity=".2"/><path d="M18 70h84M30 80h60M42 90h36" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-opacity=".8"/>',
+dinner:'<ellipse cx="60" cy="68" rx="48" ry="18" fill="#fff" fill-opacity=".92"/><ellipse cx="60" cy="64" rx="38" ry="12" fill="#000" fill-opacity=".25"/><rect x="38" y="56" width="22" height="10" rx="5" fill="#ff8a65" transform="rotate(-12 49 61)"/><rect x="62" y="58" width="22" height="10" rx="5" fill="#ffab91"/><path d="M40 40c-5-8 5-10 0-18M60 40c-5-8 5-10 0-18M80 40c-5-8 5-10 0-18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>',
+bar:'<path d="M24 22h72L60 64z" fill="#fff" fill-opacity=".92"/><path d="M60 64v26M42 92h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="20" r="8" fill="#ff5d73"/>'};
+function art(p){return '<svg class="art" viewBox="0 0 120 100" aria-hidden="true">'+ART[p.k||((p.sl=="bf"&&p.m)?"lunch":p.sl)]+'</svg>'}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function favList(){try{var a=JSON.parse(localStorage.getItem(FK)||"[]");return a.length?a:FM}catch(e){return FM}}
+function isFav(id){return favList().indexOf(id)>=0}
+function toggleFav(id){var a=favList().slice(),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);FM=a;try{localStorage.setItem(FK,JSON.stringify(a))}catch(e){}return i<0}
+function rvAll(){try{var o=JSON.parse(localStorage.getItem(RK)||"{}");return Object.keys(o).length?o:RM}catch(e){return RM}}
+function rvOf(id){return (SEED[id]||[]).concat(rvAll()[id]||[])}
+function rvAdd(id,r,t){var o=JSON.parse(JSON.stringify(rvAll())),a=o[id]||[];a.unshift({r:r,t:t,u:"나",d:"방금"});o[id]=a;RM=o;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
+function rate(id){var a=rvOf(id),s=0;if(!a.length)return 0;a.forEach(function(x){s+=x.r});return Math.round(s/a.length*10)/10}
+function rtxt(r){return r?stars(r)+" "+r.toFixed(1):"☆☆☆☆☆ 아직 평점이 없어요"}
+function stars(v){var n=Math.round(v);return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+function favs(){var a=favList().map(function(i){return PL[i]});draw('<h2>♥ 즐겨찾는 장소</h2><p class="s">계획을 짤 때 이 장소들이 먼저 추천돼요.</p>'+(a.length?a.map(function(p){return cardHtml(p,null,"sheet("+p.id+",1)")}).join(""):'<div class="opt">아직 즐겨찾는 장소가 없어요.<small>가게 상세에서 ♡를 눌러 보세요.</small></div>'))}
+function closeSheet(){var el=document.getElementById("sh");if(el)el.className="sh";if(SH.b&&SH.dirty){SH.dirty=0;favs()}}
+function sheet(id,b){var el=document.getElementById("sh");if(!el){el=document.createElement("div");el.id="sh";el.className="sh";el.onclick=function(e){if(e.target===el)closeSheet()};document.body.appendChild(el)}SH={id:id,b:b,t:0,r:5,tx:""};rsheet();el.className="sh on"}
+PL[56].ed=true;PL[56].ad=false;
+var ARTICLES={56:'<svg class="ahero" viewBox="0 0 400 250" role="img" aria-label="평양냉면 일러스트"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b5565"/><stop offset="1" stop-color="#0d1f27"/></linearGradient></defs><rect width="400" height="250" fill="url(#ag)"/><circle cx="330" cy="50" r="110" fill="#fff" fill-opacity=".05"/><circle cx="60" cy="230" r="90" fill="#fff" fill-opacity=".04"/><circle cx="200" cy="130" r="92" fill="#f4efe3"/><circle cx="200" cy="130" r="80" fill="none" stroke="#14212b" stroke-opacity=".18" stroke-width="2"/><circle cx="200" cy="130" r="74" fill="#d3d9c6"/><g fill="none" stroke="#f1e8c9" stroke-width="5" stroke-linecap="round"><circle cx="200" cy="130" r="14"/><circle cx="200" cy="130" r="26" stroke-dasharray="40 10"/><circle cx="200" cy="130" r="38" stroke-dasharray="60 12"/><path d="M170 112c14-20 46-18 54 6"/></g><ellipse cx="238" cy="108" rx="19" ry="13" fill="#fffdf5" transform="rotate(-20 238 108)"/><circle cx="238" cy="108" r="7" fill="#f2b632"/><g fill="#f6efc4" stroke="#b9ab6a" stroke-width="1"><path d="M158 104q12-14 26-6-6 16-26 6z"/><path d="M166 150q14 4 24-10-14-8-24 10z"/></g><ellipse cx="226" cy="156" rx="15" ry="7" fill="#c98a74" transform="rotate(25 226 156)"/><ellipse cx="204" cy="170" rx="13" ry="6" fill="#b87561" transform="rotate(-10 204 170)"/><g fill="#7fb069"><circle cx="186" cy="96" r="2.5"/><circle cx="250" cy="138" r="2.5"/><circle cx="174" cy="148" r="2.5"/></g><path d="M318 22L252 218M336 28L270 224" stroke="#d9b87a" stroke-width="6" stroke-linecap="round"/></svg><div class="abd"><div class="kk">서울 중구 · 평양냉면 · Since 1946</div><h1 class="ah">다시 왔다는 이름의<br>냉면집</h1><p class="adek">을지로4가역에서 걸어서 1분. 1946년 문을 연 이 집은 평양냉면을 이야기할 때 빠지지 않는 오랜 기준점이다.</p><div class="by"><span>글 · 에디터 (AI 초안)</span><span>미쉐린 가이드 빕 구르망</span></div><p class="f">식사 시간이면 입구에 대기 줄이 생기는 이 집은 1946년, 평양에서 내려온 장원일 씨 부부가 연 냉면집이다. 여든 해 가까운 세월이 흘렀지만, 서울의 평양냉면집을 꼽을 때 먼저 이름이 나오는 곳 중 하나라는 사실은 달라지지 않았다.</p><h3>이름에 담긴 이야기</h3><p>처음 간판은 ‘서북관’이었다. 지금의 이름 우래옥(又來屋)은 ‘다시 왔다’는 뜻이다. 전쟁 뒤 피난을 갔다가 돌아와 이름을 바꿨다고 전해진다. 간판 하나에도 한 시대의 사정이 담겨 있는 셈이다.</p><h3>맑은 육수, 담백한 간</h3><p>육수는 한우 아롱사태를 오래 끓여 만들고, 간은 소금과 간장으로만 맞춘다고 미쉐린 가이드는 소개한다. 화려한 양념으로 승부하지 않고 맑고 깔끔한 감칠맛을 중심에 둔 것이다. 평양냉면이 처음인 사람에게도 권하기 좋다는 이야기가 많다.</p><blockquote>소금과 간장뿐인 간. 그래서 육수가 더 또렷해진다.</blockquote><p>깊은 그릇에 면을 둥글게 말아 올리고 배 슬라이스와 삶은 달걀 반쪽을 곁들여 낸다. 차갑고 맑은 국물에 메밀면을 더한, 담백한 한 그릇이다.</p><h3>냉면 곁에는 불고기</h3><p>이곳에서 냉면만큼 자주 거론되는 메뉴가 불고기다. 육수가 자작하게 깔린 불고기를 냉면과 나눠 먹는 조합이 오랜 단골의 방식처럼 여겨진다. 따뜻한 국물이 당기는 날에는 온면도 있다.</p><h3>가기 전에</h3><p>식사 시간대에는 대기가 생기는 편이라, 이른 점심이나 오후의 한가한 시간을 노려볼 만하다.</p><div class="inf"><div><b>주소</b><span>서울 중구 창경궁로 62-29</span></div><div><b>가는 길</b><span>을지로4가역에서 도보 약 1분</span></div><div><b>영업</b><span>화~일 11:30–21:00 · 월요일 휴무</span></div><div><b>대표 메뉴</b><span>평양냉면 · 불고기 · 온면</span></div><div><b>가격대</b><span>빕 구르망 기준, 1인 식사 4만 5천 원 이하</span></div></div><p class="dis">※ 공개 자료(미쉐린 가이드 서울 소개 등)를 바탕으로 AI가 쓴 초안이에요. 영업시간과 메뉴는 방문 전에 확인해 주세요. 에디터가 직접 방문해 고치면 공식 에디터 글로 바뀌어요.</p></div>'};
+function article(id){var a=ARTICLES[id];if(!a)return;var el=document.getElementById("ar");if(!el){el=document.createElement("div");el.id="ar";el.className="ar";document.body.appendChild(el)}el.innerHTML='<div><div class="abt"><button onclick="closeArt()">← 돌아가기</button><span>에디터 글</span></div>'+a+'</div>';el.className="ar on";el.scrollTop=0}
+var LL={48:[37.5654,126.9810],49:[37.5643,126.9799],50:[37.5556,127.0054],51:[37.5516,127.0071],52:[37.5388,126.9981],53:[37.5702,126.9786],54:[37.5629,126.9852],55:[37.5633,126.9843],56:[37.5681,126.9984],57:[37.5594,126.9955]};
+function navUrl(k,a,b){var s=LL[a.id],d=LL[b.id];if(!s||!d)return"";if(k=="g")return "https://www.google.com/maps/dir/?api=1&origin="+s[0]+","+s[1]+"&destination="+d[0]+","+d[1]+"&travelmode=transit";return "https://map.naver.com/p/directions/"+s[1]+","+s[0]+","+encodeURIComponent(a.n)+"/"+d[1]+","+d[0]+","+encodeURIComponent(b.n)+"/-/transit"}
+function demoNav(){toast("데모 장소라 실제 지도는 열리지 않아요. 실제 가게 데이터가 들어가면 연결돼요.")}
+function navBtns(a,b){var g=navUrl("g",a,b),n=navUrl("n",a,b);function bt(u,t,c){return u?'<a class="nv '+c+'" href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':'<button class="nv '+c+'" onclick="demoNav()">'+t+'</button>'}return '<div class="nvs">'+bt(n,"네이버지도 길 안내","n")+bt(g,"구글지도 길 안내","g")+'</div>'}
+ART.night='<circle cx="84" cy="24" r="14" fill="#fff6c9"/><path d="M0 92V62h14V48h16v20h10V40h18v30h12V54h14v18h10V58h16v34z" fill="#fff" fill-opacity=".9"/><path d="M0 96h120" stroke="#fff" stroke-opacity=".4" stroke-width="5"/>';
+ART.bag='<path d="M26 36h68l6 54H20z" fill="#fff" fill-opacity=".92"/><path d="M44 36V28a16 16 0 0 1 32 0v8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="48" cy="52" r="4" fill="#000" fill-opacity=".2"/><circle cx="72" cy="52" r="4" fill="#000" fill-opacity=".2"/>';
+ART.frame='<path d="M12 40L60 12l48 28z" fill="#fff" fill-opacity=".92"/><path d="M22 46h76v8H22z" fill="#fff" fill-opacity=".7"/><path d="M28 56h10v28H28zM55 56h10v28H55zM82 56h10v28H82z" fill="#fff" fill-opacity=".92"/><path d="M14 88h92" stroke="#fff" stroke-width="6" stroke-linecap="round"/>';
+var ALT=[
+["bf","여의도 한강공원 아침 산책","sun","산책",-3.5,-3.0,"이른 아침 강변을 걷는 가벼운 시작"],
+["bf","광장시장 아침 간식 골목","lunch","시장",1.5,0.0,"시장 골목을 걸으며 먹는 간단한 아침"],
+["cafe","동네 베이커리 투어 (가상)","bf","베이커리",0.5,0.5,"갓 구운 빵 냄새 따라 걷는 코스"],
+["cafe","전통 찻집 체험 (가상)","cafe","체험",-0.4,0.8,"차 한 잔과 함께하는 느린 시간"],
+["sight","동대문 DDP 둘러보기","frame","전시",3.0,-0.9,"독특한 건축물과 전시를 구경해요"],
+["sight","명동 쇼핑 거리","bag","쇼핑",1.1,-1.3,"화장품과 패션을 구경하는 대표 쇼핑가"],
+["sight","국립중앙박물관","frame","박물관",1.5,-4.6,"한국 역사를 한 번에 보는 대형 박물관"],
+["lunch","광장시장 먹거리 골목","lunch","시장",1.5,0.1,"빈대떡, 김밥 등 시장 음식 골목"],
+["lunch","한강 편의점 라면 피크닉","sun","피크닉",2.5,-5.0,"강바람 맞으며 먹는 한강 라면"],
+["sun","서울로7017 해질녘 산책","night","산책",0.9,-1.9,"서울역 앞 고가 산책로에서 보는 노을"],
+["sun","청계천 산책","night","산책",1.2,-0.4,"도심 물길을 따라 걷는 저녁 산책"],
+["dinner","한강 치킨 피크닉 (반포)","sun","피크닉",2.5,-5.0,"강변에서 즐기는 한국식 야외 저녁"],
+["dinner","광장시장 빈대떡 골목","lunch","시장",1.5,0.0,"북적이는 시장에서 먹는 저녁"],
+["bar","한강 야경 산책 (반포)","night","야경",2.5,-5.0,"술 없이도 좋은 강변 야경 산책"],
+["bar","여의도 한강공원 야경","night","야경",-3.5,-3.0,"넓은 강변과 빌딩 불빛"],
+["bar","청계천 야간 산책","night","산책",1.2,-0.4,"조명이 켜진 도심 물길 산책"],
+["bar","동대문 DDP 야경","night","야경",3.0,-0.9,"밤에 더 멋진 건축물 조명"],
+["bar","심야 디저트 카페 (가상)","cafe","디저트",0.3,0.4,"술 대신 달콤한 마무리"]];
+ALT.forEach(function(r){var i=PL.length;PL.push({id:i,sl:r[0],hd:"jr",n:r[1],e:"✨",x:r[4],y:r[5],d:r[6],ad:false,k:r[2],al:r[3],alt:true,hue:(i*47)%360})});
+function alt(){S.alt=1;S.msg="";slot()}
+function altOff(){S.alt=0;S.msg="";slot()}
+var TS=[["아침","6시 ~ 9시",0,'<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a52"/><stop offset=".7" stop-color="#7c6aa6"/><stop offset="1" stop-color="#f4a6a0"/></linearGradient></defs><rect width="100" height="130" fill="url(#t1)"/><g fill="#fff" opacity=".8"><circle cx="18" cy="16" r="1"/><circle cx="62" cy="10" r="1.2"/><circle cx="82" cy="26" r="1"/><circle cx="40" cy="30" r=".8"/></g><path d="M80 18Q72 38 52 54" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="2 4"/><path d="M40 62a16 16 0 1 0 0 32a12 12 0 0 1 0-32z" fill="#fff6d6"/><path d="M0 108q25-14 50-6t50-4v32H0z" fill="#1b2540" fill-opacity=".7"/></svg>'],
+["오전","10시 ~ 12시",1,'<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb1e8"/><stop offset=".75" stop-color="#ffcf9a"/><stop offset="1" stop-color="#ffa86b"/></linearGradient></defs><rect width="100" height="130" fill="url(#t2)"/><g stroke="#fff3c4" stroke-width="2" stroke-linecap="round"><path d="M50 66v-10M30 74l-7-7M70 74l7-7M20 92h-9M80 92h9"/></g><circle cx="50" cy="96" r="24" fill="#ffd166"/><path d="M0 100q25-10 50-4t50-6v40H0z" fill="#2e4a3f" fill-opacity=".75"/></svg>'],
+["오후","12시 ~ 18시",3,'<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fe8"/><stop offset="1" stop-color="#a8d4ff"/></linearGradient></defs><rect width="100" height="130" fill="url(#t3)"/><g stroke="#fff3a0" stroke-width="2.4" stroke-linecap="round"><path d="M50 18v-8M50 74v8M22 46h-8M78 46h8M30 26l-6-6M70 26l6-6M30 66l-6 6M70 66l6 6"/></g><circle cx="50" cy="46" r="20" fill="#ffe27a"/><g fill="#fff" fill-opacity=".9"><ellipse cx="30" cy="106" rx="22" ry="8"/><ellipse cx="62" cy="112" rx="26" ry="9"/><ellipse cx="48" cy="102" rx="14" ry="8"/></g></svg>'],
+["저녁","18시 ~ 21시",5,'<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1646"/><stop offset=".7" stop-color="#5a3a7e"/><stop offset="1" stop-color="#d9847e"/></linearGradient></defs><rect width="100" height="130" fill="url(#t4)"/><g fill="#fff" opacity=".85"><circle cx="16" cy="20" r="1"/><circle cx="38" cy="12" r="1.2"/><circle cx="84" cy="14" r="1"/><circle cx="26" cy="44" r=".8"/></g><path d="M20 92Q28 66 52 56" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="2 4"/><path d="M70 40a16 16 0 1 0 0 32a12 12 0 0 1 0-32z" fill="#fff6d6"/><path d="M0 130V104h10V94h14v14h8V98h12v10h10V90h12v20h10v-8h14v28z" fill="#120e2e" fill-opacity=".85"/></svg>']];
+function setT(i){S.at=TS[i][0]+" "+TS[i][1];S.s0=TS[i][2];stepStay()}
+function stepTime(){draw('<h2>어떤 시간대에 여행을 시작할까요?</h2><p class="s">첫날 시작 시간에 맞춰 일정을 짜 드려요.</p><div class="tmg">'+TS.map(function(t,i){return '<button class="tmc" onclick="setT('+i+')" aria-label="'+t[0]+' '+t[1]+'">'+t[3]+'<div><b>'+t[0]+'</b><small>'+t[1]+'</small></div></button>'}).join("")+'</div>')}
+var CK="trip_cs_v1",CM=[],MP=null,SK=null;
+function csList(){try{var a=JSON.parse(localStorage.getItem(CK)||"[]");return a.length?a:CM}catch(e){return CM}}
+function mkStay(o){PL.push({id:PL.length,sl:"stay",hd:o.hd,n:o.n,e:"📍",x:o.x,y:o.y,d:"내가 지도에서 표시한 위치",ad:false,hue:210,cs:1});return PL.length-1}
+csList().forEach(mkStay);
+function addCs(o){var a=csList().slice();a.push(o);CM=a;try{localStorage.setItem(CK,JSON.stringify(a))}catch(e){}return mkStay(o)}
+function near(x,y){var b="jr",m=1e9;Object.keys(HD).forEach(function(k){var c=HD[k].c,d=Math.hypot(c[0]-x,c[1]-y);if(d<m){m=d;b=k}});return b}
+function stayList(k,q){var n=function(s){return s.replace(/\s/g,"").toLowerCase()};var L=PL.filter(function(p){return p.sl=="stay"&&!p.cs&&(!k||p.hd==k)&&(!q||n(p.n).indexOf(n(q))>=0)});return L.length?L.map(function(p){return cardHtml(p,null,"pickStay("+p.id+")")}).join(""):'<div class="opt">찾는 숙소가 없어요.<small>위의 지도 설정으로 대략적인 위치를 표시해 주세요.</small></div>'}
+function stayFilter(){document.getElementById("sl").innerHTML=stayList(SK,document.getElementById("sq").value.trim())}
+function listStay(k){S.bk=!k;SK=k||null;draw('<h2>숙소를 선택해 주세요</h2><label class="srch"><span aria-hidden="true">🔍</span><input id="sq" type="search" placeholder="숙소 검색하기" oninput="stayFilter()" autocomplete="off"></label><div class="bk"><b>📍 예약한 숙소가 없다면, 지도로 설정해주세요!</b><small style="margin:4px 0 10px">가까운 거리를 기반으로 여행을 계획하기 때문에, 설정하면 편하게 이용할 수 있어요.<br>* 비슷한 위치만 표시하셔도 문제 없어요</small><button class="pri" style="margin-top:0" onclick="mapPick()">🗺 지도에서 위치 설정하기</button></div><div id="sl">'+stayList(k,"")+'</div>')}
+function mapPick(){MP=null;var hs=Object.keys(HD).map(function(k){var c=HD[k].c;return '<circle cx="'+c[0]+'" cy="'+(-c[1])+'" r="1.5" style="fill:var(--ac);fill-opacity:.14"/><text x="'+c[0]+'" y="'+(-c[1]+.2)+'" text-anchor="middle" font-size=".6" style="fill:var(--tx)">'+HD[k].n+'</text>'}).join("");
+ draw('<h2>📍 숙소 위치를 표시해 주세요</h2><p class="s">정확하지 않아도 괜찮아요. 가까운 곳을 눌러 주세요.</p><div class="mp"><svg id="mapv" viewBox="-7 -4 16 10" onclick="mapTap(event)" role="img" aria-label="서울 약식 지도"><rect x="-7" y="-4" width="16" height="10" style="fill:var(--ac2)"/><path d="M-7 3.2C-4 2.6-2 3.8 1 3.4S5 2.8 9 3.4V4.4C5 3.9 3 4.3 1 4.4S-4 3.6-7 4.2Z" fill="#8ec5ee" fill-opacity=".7"/><text x="4" y="4.2" font-size=".5" style="fill:var(--mu)">한강</text>'+hs+'<g id="pin" style="display:none"><path d="M0 0c-.5-.8-.9-1.2-.9-1.7a.9.9 0 1 1 1.8 0c0 .5-.4.9-.9 1.7z" fill="#e11d48"/><circle cy="-1.7" r=".3" fill="#fff"/></g></svg></div><div id="mapinfo" class="tot">지도를 눌러 위치를 표시해 보세요</div><button id="mapok" class="pri" disabled onclick="mapDone()">이 위치로 정하기</button><p class="note">데모용 약식 지도예요. 실제 앱에서는 네이버지도나 구글지도 위에서 설정해요.</p>')}
+function mapTap(e){var s=document.getElementById("mapv"),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(s.getScreenCTM().inverse());var x=Math.max(-7,Math.min(9,q.x)),y=-Math.max(-4,Math.min(6,q.y));MP={x:x,y:y};var pin=document.getElementById("pin");pin.setAttribute("transform","translate("+x+","+(-y)+") scale(.6)");pin.style.display="";document.getElementById("mapinfo").innerHTML="📍 <b>"+HD[near(x,y)].n+"</b> 근처로 설정했어요";document.getElementById("mapok").disabled=false}
+function mapDone(){if(!MP)return;var h=near(MP.x,MP.y),id=addCs({x:MP.x,y:MP.y,hd:h,n:"내 숙소 · "+HD[h].n+" 근처"});pickStay(id);S.bk=false}
+var AP='<path d="M50 10l4 22 34 16v8l-34-8v18l10 8v6l-14-4-14 4v-6l10-8V48l-34 8v-8l34-16z" fill="#fff"/>';
+var AS=[["인천공항","✈️",60,'<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fb5"/><stop offset="1" stop-color="#9fd0f5"/></linearGradient></defs><rect width="100" height="100" fill="url(#a1)"/><g fill="#fff" fill-opacity=".55"><ellipse cx="20" cy="26" rx="14" ry="5"/><ellipse cx="82" cy="72" rx="16" ry="5"/></g><g transform="translate(0 -6)">'+AP+'</g></svg>'],
+["김포공항","✈️",40,'<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8805a"/><stop offset="1" stop-color="#fbd38d"/></linearGradient></defs><rect width="100" height="100" fill="url(#a2)"/><circle cx="78" cy="26" r="12" fill="#fff3c4"/><rect y="78" width="100" height="22" fill="#3b3447"/><path d="M8 89h14M36 89h14M64 89h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(22 6) rotate(-35 50 50) scale(.75)">'+AP+'</g></svg>'],
+["서울역","🚆",20,'<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4e6b"/><stop offset="1" stop-color="#6fb0b8"/></linearGradient></defs><rect width="100" height="100" fill="url(#a3)"/><rect x="26" y="16" width="48" height="56" rx="12" fill="#fff"/><rect x="33" y="24" width="34" height="20" rx="5" fill="#1f4e6b"/><circle cx="36" cy="58" r="4" fill="#ffd166"/><circle cx="64" cy="58" r="4" fill="#ffd166"/><path d="M30 90l8-14M70 90l-8-14M18 90h64" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'],
+["강변 버스터미널","🚌",30,'<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d5b"/><stop offset="1" stop-color="#9bd8ae"/></linearGradient></defs><rect width="100" height="100" fill="url(#a4)"/><rect x="10" y="30" width="80" height="38" rx="9" fill="#fff"/><g fill="#2e7d5b"><rect x="16" y="37" width="14" height="13" rx="2"/><rect x="34" y="37" width="14" height="13" rx="2"/><rect x="52" y="37" width="14" height="13" rx="2"/><rect x="72" y="37" width="12" height="20" rx="2"/></g><circle cx="28" cy="70" r="8" fill="#1d3b2f"/><circle cx="72" cy="70" r="8" fill="#1d3b2f"/><circle cx="28" cy="70" r="3" fill="#fff"/><circle cx="72" cy="70" r="3" fill="#fff"/><path d="M6 84h88" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></svg>'],
+["반포 버스터미널","🚌",30,'<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b3fa8"/><stop offset="1" stop-color="#b9a7f0"/></linearGradient></defs><rect width="100" height="100" fill="url(#a5)"/><path d="M0 60V40h12V28h14v20h10V34h14v26h12V42h14v18h24v40H0z" fill="#2a2370" fill-opacity=".45"/><rect x="10" y="44" width="80" height="34" rx="9" fill="#fff"/><rect x="10" y="62" width="80" height="6" fill="#4b3fa8" fill-opacity=".35"/><g fill="#4b3fa8"><rect x="16" y="50" width="14" height="10" rx="2"/><rect x="34" y="50" width="14" height="10" rx="2"/><rect x="52" y="50" width="14" height="10" rx="2"/><rect x="72" y="50" width="12" height="14" rx="2"/></g><circle cx="28" cy="80" r="7" fill="#1c1850"/><circle cx="72" cy="80" r="7" fill="#1c1850"/><circle cx="28" cy="80" r="2.5" fill="#fff"/><circle cx="72" cy="80" r="2.5" fill="#fff"/></svg>'],
+["이미 서울이에요","📍",0,'<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2456b"/><stop offset="1" stop-color="#f6b07a"/></linearGradient></defs><rect width="100" height="100" fill="url(#a6)"/><path d="M0 100V74h10V64h14v14h8V68h12v10h10V60h12v20h10v-8h14v28z" fill="#7a2447" fill-opacity=".55"/><path d="M50 12c-13 0-22 9-22 21 0 15 22 40 22 40s22-25 22-40c0-12-9-21-22-21z" fill="#fff"/><circle cx="50" cy="33" r="9" fill="#c2456b"/></svg>']];
+function PLN(t){return '<g transform="'+t+'"><path d="M-25 -6L-31 -21Q-28 -23 -23 -21L-11 -6z" fill="#fff"/><path d="M-5 2L-14 15Q-12 17 -8 16L12 3z" fill="#dbe7f4"/><rect x="-29" y="-9" width="58" height="18" rx="9" fill="#fff"/><path d="M17 -5q6 0 8 4h-8z" fill="#5b8fc7"/><g fill="#5b8fc7"><circle cx="-18" cy="-2" r="2.2"/><circle cx="-11" cy="-2" r="2.2"/><circle cx="-4" cy="-2" r="2.2"/><circle cx="3" cy="-2" r="2.2"/><circle cx="10" cy="-2" r="2.2"/></g><ellipse cx="0" cy="12" rx="6" ry="3.5" fill="#c3cfdd"/><path d="M-7 8v7M13 8v6" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/><circle cx="-7" cy="16" r="2.4" fill="#2d3748"/><circle cx="13" cy="15" r="2.4" fill="#2d3748"/></g>'}
+AS[0][3]='<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fb5"/><stop offset="1" stop-color="#9fd0f5"/></linearGradient></defs><rect width="100" height="100" fill="url(#a1)"/><g fill="#fff" fill-opacity=".55"><ellipse cx="18" cy="28" rx="14" ry="5"/><ellipse cx="84" cy="20" rx="12" ry="4.5"/></g><path d="M84 46Q92 40 100 34" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round"/><rect y="78" width="100" height="22" fill="#3b4254"/><path d="M4 89h14M30 89h14M56 89h14M82 89h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'+PLN('translate(60 56) rotate(-9) scale(-.72 .72)')+'</svg>';
+AS[1][3]='<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8805a"/><stop offset="1" stop-color="#fbd38d"/></linearGradient></defs><rect width="100" height="100" fill="url(#a2)"/><circle cx="80" cy="26" r="12" fill="#fff3c4"/><path d="M16 46Q8 40 0 34" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round"/><rect y="78" width="100" height="22" fill="#3b3447"/><path d="M4 89h14M30 89h14M56 89h14M82 89h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'+PLN('translate(40 56) rotate(9) scale(.72 .72)')+'</svg>';
+function setA(i){var a=AS[i];S.air=a[0];S.aic=a[1];S.am=a[2];stepTime()}
+function stepAir(){draw('<h2>서울에 어디로 도착하세요?</h2><p class="s">도착한 곳에서 숙소까지 이동 시간을 안내해 드려요.</p><div class="tmg">'+AS.map(function(a,i){return '<button class="tmc sm" onclick="setA('+i+')" aria-label="'+a[0]+'">'+a[3]+'<div><b>'+a[0]+'</b><small>'+(a[2]?'숙소까지 약 '+a[2]+'분':'바로 시작해요')+'</small></div></button>'}).join("")+'</div>')}
+var DC=["#1f4fd8","#d4572f","#1f8a5b"];
+function tbs(i,on){var c=DC[i%3];return on?"background:"+c+";border-color:"+c+";color:#fff":"border-color:"+c}
+function dayBanner(d){return '<div class="dayb" style="background:'+DC[d%3]+'"><b>DAY '+(d+1)+'</b><span>'+(d+1)+'일차 · 총 '+S.days+'일 중</span></div>'}
+function prog(){var o='<div class="dseg">';for(var d=0;d<S.days;d++){var f=d<S.day?100:d==S.day?Math.round(S.si/SL.length*100):0;o+='<div class="'+(d==S.day?'on':'')+'"><span>'+(d+1)+'일차</span><u><i style="width:'+f+'%;background:'+DC[d%3]+'"></i></u></div>'}return o+'</div>'}
+function dayIntro(){var c=DC[S.day%3];draw('<div class="dayi" style="background:'+c+'"><small>총 '+S.days+'일 중</small><b>DAY '+(S.day+1)+'</b><span>'+(S.day+1)+'일차를 시작해요</span><em>🏨 숙소에서 출발해요</em></div><button class="pri" style="background:'+c+';color:#fff" onclick="slot()">'+(S.day+1)+'일차 일정 짜기</button>')}
+function qt(s){return{bf:"아침은 어디서 드실래요?",cafe:"커피는 어디서 마실까요?",sight:"관광은 어디로 갈까요?",lunch:"점심은 어디서 드실래요?",sun:"노을은 어디서 볼까요?",dinner:"저녁은 어디서 드실래요?",bar:"술은 어디서 한잔할까요?"}[s]}
+function closeArt(){var el=document.getElementById("ar");if(el)el.className="ar"}
+var NAV=[],NOPUSH=0;
+function snap(){return JSON.stringify({d:S.day,i:S.si,a:S.alt?1:0,c:S.cur?S.cur.id:null,m:S.msg||"",p:S.plan.map(function(d){return d.map(function(it){return[it.sl,it.p.id,it.m]})})})}
+function restore(j){var o=JSON.parse(j);S.day=o.d;S.si=o.i;S.alt=o.a;S.cur=o.c==null?S.stay:PL[o.c];S.msg=o.m;S.plan=o.p.map(function(d){return d.map(function(it){return{sl:it[0],p:PL[it[1]],m:it[2]}})})}
+function goBack(){NAV.pop();var e=NAV[NAV.length-1];if(!e)return home();NOPUSH=1;try{if(e.s)restore(e.s);window[e.n].apply(null,e.a)}finally{NOPUSH=0}}
+["home","stepDays","stepAir","stepTime","stepStay","stepHood","listStay","slot","final","mine","favs","detail","mapPick"].forEach(function(n){var f=window[n];window[n]=function(){var a=[].slice.call(arguments);if(!NOPUSH){if(n=="home")NAV=[];else if(n=="final"&&NAV.length&&NAV[NAV.length-1].n=="slot")NAV.pop();var t=NAV[NAV.length-1];if(t&&t.n==n&&n!="slot"&&n!="final"&&JSON.stringify(t.a)==JSON.stringify(a))NAV.pop();NAV.push({n:n,a:a,s:(n=="slot"||n=="final")?snap():null})}return f.apply(this,a)}});
+function stab(t){var e=document.getElementById("rt");if(e)SH.tx=e.value;SH.t=t;rsheet()}
+function setStar(n){var e=document.getElementById("rt");if(e)SH.tx=e.value;SH.r=n;rsheet()}
+function post(){var e=document.getElementById("rt"),t=e?e.value.trim():"";if(!t){toast("리뷰 내용을 입력해 주세요");return}rvAdd(SH.id,SH.r,t);SH.t=2;SH.tx="";rsheet();toast("리뷰를 올렸어요")}
+function rsheet(){var p=PL[SH.id],id=p.id,r=rate(id),rv=rvOf(id),t=SH.t,el=document.getElementById("sh"),f=isFav(id);
+ var h='<div role="dialog"><div class="hero" style="'+grad(p.hue)+'">'+art(p)+(p.ed?'<div class="tg"><i class="ed">에디터 추천</i></div>':'')+(p.ad?'<i class="ad">광고</i>':'')+'</div>';
+ h+='<div class="hd"><div><h2 style="margin:0">'+p.n+'</h2><div class="st2">'+rtxt(r)+'<span>리뷰 '+rv.length+'개</span></div></div><button class="hb'+(f?" on":"")+'" aria-label="즐겨찾기" onclick="SH.dirty=1;toggleFav('+id+');rsheet()">'+(f?"♥":"♡")+'</button></div>';
+ h+='<div class="stb"><button class="'+(t==0?"on":"")+'" onclick="stab(0)">정보</button>'+(p.ed?'<button class="'+(t==1?"on":"")+'" onclick="stab(1)">에디터 글 보기</button>':'')+'<button class="'+(t>=2?"on":"")+'" onclick="stab(2)">리뷰 보기</button></div>';
+ if(t==0)h+=(p.m?'<div>'+p.m.map(function(m){return '<span class="mn">'+m+'</span>'}).join("")+'</div>':'')+'<p class="s">'+p.d+(S.cur&&!SH.b?'<br>'+chipTxt(dist(S.cur,p))+' · 직전 장소에서 이동':'')+'</p>';
+ else if(t==1&&ARTICLES[id])h+='<button class="opt" style="text-align:center" onclick="article('+id+')">📖 에디터 글 읽기</button>';
+ else if(t==1)h+='<div class="rv"><b>에디터 글</b><p>예시 글이에요. 에디터가 직접 방문한 뒤 쓴 후기가 이 자리에 들어가요. 추천 이유, 대표 메뉴, 방문 팁을 담을 수 있어요.</p></div>';
+ else if(t==2)h+=(rv.length?rv.map(function(x){return '<div class="rv"><b>'+esc(x.u)+'</b> <span class="st2" style="font-size:13px">'+stars(x.r)+'</span> <small>'+esc(x.d)+'</small><p>'+esc(x.t)+'</p></div>'}).join(""):'<p class="s">아직 리뷰가 없어요. 첫 리뷰를 남겨 보세요.</p>')+'<button class="opt" style="text-align:center" onclick="stab(3)">✍️ 리뷰 쓰기</button>';
+ else h+='<div class="sg">'+[1,2,3,4,5].map(function(n){return '<button onclick="setStar('+n+')" aria-label="'+n+'점">'+(n<=SH.r?"★":"☆")+'</button>'}).join("")+'</div><textarea id="rt" placeholder="이 가게는 어땠나요?"></textarea><button class="pri" onclick="post()">리뷰 올리기</button>';
+ if(!SH.b)h+='<button class="pri" onclick="closeSheet();pick('+id+')">여기로 정하기</button>';
+ h+='<button class="sk" onclick="closeSheet()">닫기</button><p class="note">별점과 리뷰는 데모예요. 이 기기에만 저장돼요.</p></div>';
+ el.innerHTML=h;var e=document.getElementById("rt");if(e)e.value=SH.tx||""}
+function back(){var it=S.plan[S.day].pop();var i=SL.findIndex(function(x){return x[0]==it.sl});S.si=i;var l=S.plan[S.day];S.cur=l.length?l[l.length-1].p:S.stay;S.msg="";slot()}
+function legs(day){var o=[],c=S.stay;S.plan[day].forEach(function(it){o.push(tmin(dist(c,it.p)));c=it.p});return o}
+function tot(l){return l.reduce(function(a,b){return a+b},0)}
+function bestSwap(items){var best=null,base=pathMin(items);for(var i=0;i<items.length-1;i++){if(items[i].sl=="sun"||items[i+1].sl=="sun")continue;var c=items.slice();var t=c[i];c[i]=c[i+1];c[i+1]=t;var v=pathMin(c);if(base-v>=4&&(!best||v<best.v))best={i:i,v:v,save:base-v}}return best}
+function pathMin(items){var c=S.stay,s=0;items.forEach(function(it){s+=tmin(dist(c,it.p));c=it.p});return s}
+function final(){S.tab=0;renderFinal()}
+var KEY="trip_plans_v1",MEM=[],TM={bf:"08:30",cafe:"10:30",sight:"11:30",lunch:"13:00",sun:"17:30",dinner:"19:00",bar:"21:00"};
+var OTA=[["아고다","#e11d48",0],["부킹닷컴","#1d4ed8",3],["트립닷컴","#0ea5e9",-2],["야놀자","#db2777",5]];
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return a.length?a:MEM}catch(e){return MEM}}
+function store(a){MEM=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.className="toast on";clearTimeout(window._t);window._t=setTimeout(function(){t.className="toast"},3400)}
+function dl(n){return n==1?"당일":(n-1)+"박 "+n+"일"}
+function sn(s){return SL.filter(function(x){return x[0]==s})[0][1]}
+function won(n){return "₩"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function price(sid,k){var b=90000+(sid*7919%60000)+(PL[sid].m?150000:0);return Math.round(b*(1+OTA[k][2]/100)/1000)*1000}
+function savePlan(){var a=load(),pn=document.getElementById("pn"),nm=((pn&&pn.value)||"").trim().slice(0,30)||HD[S.stay.hd].n+" "+dl(S.days);a.unshift({id:Date.now(),t:nm,days:S.days,bk:S.bk,sid:S.stay.id,p:S.plan.map(function(d){return d.map(function(it){return [it.sl,it.p.id]})})});store(a);mine();toast("나의 계획에 저장했어요")}
+function mine(){var a=load();draw('<h2>📂 나의 계획</h2><p class="s">저장한 일정을 보고 숙소와 식당을 예약해요.</p>'+(a.length?a.map(function(x){var n=0;x.p.forEach(function(d){n+=d.length});return '<button class="opt" onclick="detail('+x.id+')"><b>'+esc(x.t)+'</b><small>장소 '+n+'곳 · '+(x.bk?"✅ 숙소 확정":"🏨 숙소 예약 필요")+'</small></button>'}).join(""):'<div class="opt">아직 저장한 계획이 없어요.<small>계획 짜기에서 일정을 만들고 저장해 보세요.</small></div>')+'<button class="pri" onclick="stepDays()">새 계획 짜기</button><button class="sk" onclick="home()">홈으로</button>')}
+function del(id){store(load().filter(function(v){return v.id!=id}));mine();toast("계획을 삭제했어요")}
+function detail(id){var x=load().filter(function(v){return v.id==id})[0];if(!x)return mine();if(S.did!=id){S.dt=0;S.did=id}
+ var st=PL[x.sid],d=Math.min(S.dt||0,x.p.length-1),h='<h1>'+esc(x.t)+'</h1>';
+ if(!x.bk){var rows=OTA.map(function(o,k){return{n:o[0],c:o[1],p:price(st.id,k)}}).sort(function(a,b){return a.p-b.p});
+  h+='<div class="bk"><b>🏨 아직 숙소 예약 전이시네요</b><small style="margin:4px 0 8px">[앱 이름 미정]에서 예약 사이트 가격을 한눈에 비교해 보세요. '+st.n.replace(" 가상","")+' · '+Math.max(1,x.days-1)+'박 기준 1박 요금</small>'+rows.map(function(r,i){return '<div class="ota"><span class="dot" style="background:'+r.c+'"></span><b>'+r.n+'</b>'+(i==0?'<em>최저가</em>':'')+'<span class="pr">'+won(r.p)+' (예시)</span><button onclick="toast(\'↗ '+r.n+' 예약 페이지로 이동 (제휴 링크, 클릭 시 커미션)\')">예약하기</button></div>'}).join("")+'<p class="note" style="margin:8px 0 0">제휴 링크로 예약하면 앱이 수수료를 받아요. 가격은 예시입니다.</p></div>'}
+ else h+='<div class="bk ok"><b>✅ 숙소 확정</b><small>'+st.n.replace(" 가상","")+'</small></div>';
+ h+='<div class="tabs">'+x.p.map(function(_,i){return '<button class="'+(i==d?"on":"")+'" style="'+tbs(i,i==d)+'" onclick="S.dt='+i+';detail('+id+')">'+(i+1)+'일차</button>'}).join("")+'</div>'+dayBanner(d)+'<div class="tl" style="--dc:'+DC[d%3]+';border-left-color:'+DC[d%3]+'">';
+ var c=st;x.p[d].forEach(function(it){var p=PL[it[1]],pv=c,dd=dist(c,p),dine=["bf","lunch","dinner","bar"].indexOf(it[0])>=0&&!p.al;c=p;
+  h+='<div class="leg">'+chipTxt(dd)+'</div>'+navBtns(pv,p)+'<div class="it" style="flex-wrap:wrap"><div class="th" style="'+grad(p.hue)+'">'+p.e+'</div><div style="flex:1"><b>'+p.n+'</b><small>'+TM[it[0]]+' · '+(p.al||sn(it[0]))+'</small></div>'+(dine?'<div class="rs"><button onclick="toast(\'↗ 네이버 예약 · '+p.n+' '+TM[it[0]]+'\')">N 네이버 예약</button><button onclick="toast(\'↗ 캐치테이블 · '+p.n+' '+TM[it[0]]+'\')">🍽 캐치테이블</button></div>':'')+'</div>'});
+ h+='</div><button class="sk" onclick="del('+id+')">이 계획 삭제</button><p class="note">예약 버튼은 데모예요. 실제 서비스에서는 각 예약 서비스로 연결돼요. 이용자가 늘면 광고 호텔은 직접 객실 재고를 받는 방식으로 확장해요.</p>';
+ draw(h)}
+function applySwap(d,i){var a=S.plan[d];var t=a[i];a[i]=a[i+1];a[i+1]=t;renderFinal()}
+function renderFinal(){
+ var d=S.tab,items=S.plan[d],c=S.stay,total=0;
+ var tabs='<div class="tabs">'+S.plan.map(function(_,i){return '<button class="'+(i==d?"on":"")+'" style="'+tbs(i,i==d)+'" onclick="S.tab='+i+';renderFinal()">'+(i+1)+'일차</button>'}).join("")+'</div>';
+ var h='<h1>일정이 완성됐어요 🎉</h1>'+tabs+dayBanner(d)+'<div class="tl" style="--dc:'+DC[d%3]+';border-left-color:'+DC[d%3]+'">';
+ if(d==0)h+='<div class="leg">'+(S.am?(S.aic||"✈️")+" "+S.air+" 도착 → 🏨 숙소 "+S.am+"분 · ":"📍 서울에 이미 도착 · ")+"첫날 "+S.at+" 시작</div>";
+ h+='<div class="it"><div class="th" style="'+grad(S.stay.hue)+'">'+S.stay.e+'</div><div><b>'+S.stay.n+'</b><small>숙소 · 출발점</small></div></div>';
+ items.forEach(function(it){var dd=dist(c,it.p);total+=tmin(dd);h+='<div class="leg">'+chipTxt(dd)+' · 약 '+tmin(dd)+'분 (추정)</div>'+navBtns(c,it.p)+'<div class="it"><div class="th" style="'+grad(it.p.hue)+'">'+it.p.e+'</div><div><b>'+it.p.n+'</b><small>'+(it.p.al||SL.filter(function(x){return x[0]==it.sl})[0][1])+' · '+it.p.d+'</small></div></div>';c=it.p});
+ h+='</div><div class="tot">🚇 하루 총 대중교통 이동 약 <b>'+total+'분</b> (장소 '+items.length+'곳)</div>';
+ var b=bestSwap(items);
+ if(b)h+='<div class="warn">💡 <b>'+items[b.i].p.n.replace(" 가상","")+'</b>와 <b>'+items[b.i+1].p.n.replace(" 가상","")+'</b> 순서를 바꾸면 이동이 '+b.save+'분 줄어요.<button class="pri" style="margin-top:8px;padding:10px" onclick="applySwap('+d+','+b.i+')">순서 바꾸기</button></div>';
+ h+='<label class="srch" style="margin-top:14px"><span aria-hidden="true">✏️</span><input id="pn" maxlength="30" placeholder="계획 이름 (예: 부모님과 서울 3일)" aria-label="계획 이름" value="'+esc(HD[S.stay.hd].n+" "+dl(S.days))+'"></label><button class="pri" onclick="savePlan()">💾 나의 계획에 저장하기</button><button class="sk" onclick="home()">처음부터 다시 짜기</button><p class="note">이동 시간은 직선거리 기반 추정치예요. 실제 서비스에서는 지도·대중교통 경로 API 값으로 바뀝니다. "추천" 라벨은 광고 업체 노출 예시예요.</p>';
+ draw(h);
+}
+home();
+</script></body></html>
